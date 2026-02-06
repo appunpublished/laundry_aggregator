@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Razorpay Test Checkout</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body style="font-family: Arial; padding: 40px;">
+
+  <h2>Razorpay Test Payment</h2>
+  <p>Click the button below to make a test payment.</p>
+
+  <button id="payBtn" style="padding: 12px 20px; font-size: 16px;">
+    Pay Now
+  </button>
+
+  <pre id="output" style="margin-top:20px; background:#f4f4f4; padding:10px;"></pre>
+
+  <script>
+    // 🔴 REPLACE THESE VALUES FROM /payments/initiate/ API
+    const RAZORPAY_KEY = "rzp_test_SCp3KQhPs1QYap";
+    const RAZORPAY_ORDER_ID = "order_SCp8KIw56xoXg9";
+    const AMOUNT_IN_PAISE = 40000; // ₹400 = 40000 paise
+
+    const options = {
+      key: RAZORPAY_KEY,
+      amount: AMOUNT_IN_PAISE,
+      currency: "INR",
+      name: "Laundry Aggregator",
+      description: "Test Laundry Order Payment",
+      order_id: RAZORPAY_ORDER_ID,
+
+      handler: function (response) {
+        document.getElementById("output").innerText =
+          JSON.stringify(response, null, 2);
+
+        alert("Payment successful!\n\nCheck console/output box.");
+        console.log("Payment response:", response);
+
+        /*
+          SEND THESE TO BACKEND:
+          response.razorpay_order_id
+          response.razorpay_payment_id
+          response.razorpay_signature
+        */
+      },
+
+      theme: {
+        color: "#3399cc"
+      }
+    };
+
+    document.getElementById("payBtn").onclick = function () {
+      const rzp = new Razorpay(options);
+      rzp.open();
+    };
+  </script>
+
+</body>
+</html>
